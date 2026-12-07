@@ -1437,7 +1437,7 @@
 
 <style id="proto-polish">
 /* ==== 試作: 洗練（2026-10-26）。参考 kumakikai.top＝白地・うすいグレーの面・短い文・左右交互・News ==== */
-:root{ --pp-bg:#FFFFFF; --pp-panel:#F5F5F3; --pp-band:#E1EDE6; --pp-ink:#16191D; --pp-ink2:#4A515A; --pp-ink3:#5F666F; --pp-rule:#E6E6E3; --pp-link:#1F6B4A; }
+:root{ --pp-bg:#FFFFFF; --pp-panel:#F5F5F3; --pp-ink:#16191D; --pp-ink2:#4A515A; --pp-ink3:#5F666F; --pp-rule:#E6E6E3; --pp-link:#1F6B4A; }
 body, .sd{ background:var(--pp-bg) !important; }
 header.nav-blur{ background:rgba(255,255,255,.9) !important; }
 /* 冒頭 */
@@ -1467,11 +1467,6 @@ header.nav-blur{ background:rgba(255,255,255,.9) !important; }
 .sd-hero-col > .sd-badges{ order:6 !important; } .sd-hero-col > .sd-note{ order:7 !important; }
 @media (min-width:1001px){ .sd-hero h1{ white-space:nowrap; } }
 .sd-panel{ background:var(--pp-panel) !important; box-shadow:none !important; border-radius:28px !important; }
-/* ==== Google ストアの作り: 色はセクションの地に置き、境目だけグラデで溶かす（2026-11-22） ====
-   白のセクションと色のセクションを交互にし、上下 40px のつなぎで隣とつなげる。
-   色地のセクションの中のカードは白にする（Google も色ベタの地に白カードを乗せている）。 */
-#composition, #vocabulary{ background:linear-gradient(180deg, #FFFFFF 0, var(--pp-band) 40px, var(--pp-band) calc(100% - 40px), #FFFFFF 100%) !important; }
-#composition .sd-panel, #vocabulary .sd-still-panel{ background:#FFFFFF !important; }
 /* 各カードの高さを抑える（本人 10-26「少し小さく」）: 端末を 0.74→0.64 倍、面の上下の余白を詰める */
 /* 既存の画面の高さ別の段（.74/.70/.65/.58/.52）より大きくならないよう、段ごとに置き換える（Codex 指摘） */
 @media (min-width:1001px){
@@ -1490,8 +1485,8 @@ header.nav-blur{ background:rgba(255,255,255,.9) !important; }
 .sd-hero .pp-stats.sd-modes.sd-anim-go .sd-mode:nth-child(4){ animation-delay:.18s; }
 /* 名前は JS が animationstart で見ているので sd-mode-in のまま、中身だけ「ふわっと出す」に置き換える */
 @keyframes sd-mode-in{ from{ opacity:0; } to{ opacity:1; } }
-/* 英作文: 面は影なし。端末を左、文を右（左右交互） */
-#composition .sd-panel{ box-shadow:none; border-radius:28px;
+/* 英作文: 面はうすいグレー・影なし。端末を左、文を右（左右交互） */
+#composition .sd-panel{ background:var(--pp-panel); box-shadow:none; border-radius:28px;
    grid-template-columns:auto minmax(0,1fr) !important; grid-template-rows:auto !important; align-items:center !important; }
 @media (min-width:1001px){ #composition .sd-panel{ padding:clamp(24px,2.6vw,40px) clamp(28px,5vw,80px) !important; } }
 #composition .sd-panel > .sd-stage{ grid-column:1 !important; grid-row:1 !important; }
