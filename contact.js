@@ -112,19 +112,30 @@
       clearTimeout(loading)
       widget.textContent = ''
       if (!window.turnstile) return failed()
-      try {
-        widgetId = turnstile.render(widget, {
-        sitekey: widget.dataset.sitekey, theme:'light', language:'ja',
-        size: widget.clientWidth < 300 ? 'compact' : 'flexible',
-        callback: value => {
-          if (status.textContent === authError) status.textContent = ''
-          token = value
-          update()
-        },
-        'expired-callback': () => { token = ''; update(); turnstile.reset(widgetId) },
-        'error-callback': () => { token = ''; update(); status.textContent = authError }
-        })
-      } catch { failed() }
+      let size
+      function fitWidget() {
+        if (!widget.clientWidth || busy) return
+        const next = widget.clientWidth < 300 ? 'compact' : 'flexible'
+        if (size === next) return
+        size = next
+        token = ''
+        update()
+        try {
+          if (widgetId !== undefined) turnstile.remove(widgetId)
+          widgetId = turnstile.render(widget, {
+            sitekey: widget.dataset.sitekey, theme:'light', language:'ja', size,
+            callback: value => {
+              if (status.textContent === authError) status.textContent = ''
+              token = value
+              update()
+            },
+            'expired-callback': () => { token = ''; update(); turnstile.reset(widgetId) },
+            'error-callback': () => { token = ''; update(); status.textContent = authError }
+          })
+        } catch { failed() }
+      }
+      fitWidget()
+      new ResizeObserver(fitWidget).observe(widget)
     }
     document.head.append(script)
   }
