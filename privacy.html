@@ -1,144 +1,40 @@
-<!DOCTYPE html>
-<html lang="ja" class="no-js">
-<head>
-  <meta charset="UTF-8">
-  <!-- pages.dev から来たら noindex を入れて本ドメインへ移す。
-       _redirects はホスト名を見ないので、ここで JS で受ける。 -->
-  <script>(function(){var h=location.hostname;if(h.endsWith('.pages.dev')){var m=document.createElement('meta');m.name='robots';m.content='noindex, nofollow';document.head.appendChild(m);location.replace('https://snapenglishapp.com'+location.pathname+location.search+location.hash);}})();</script>
-  <script>document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/, '') + ' js';</script>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#FFFFFF">
-  <title>プライバシーポリシー | SnapEnglish</title>
-  <link rel="alternate" hreflang="ja" href="https://snapenglishapp.com/privacy">
-  <link rel="alternate" hreflang="en" href="https://snapenglishapp.com/en/privacy">
-  <meta name="description" content="SnapEnglish のプライバシーポリシー。取得する情報、利用目的、AI 機能利用時の送信先、アカウント削除の方法を記載しています。">
-  <link rel="canonical" href="https://snapenglishapp.com/privacy">
-  <link rel="alternate" hreflang="x-default" href="https://snapenglishapp.com/privacy">
-  <link rel="icon" type="image/png" sizes="64x64" href="/icon-64.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-  <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png">
-  <link rel="stylesheet" href="tailwind.css?v=20261101">
-  <style>
-/* 新サイト（トップ・お問い合わせ）と同じ地と字。必要な分だけここに置く。
-   Tailwind のクラスは増やしていない＝tailwind.css の再ビルドは要らない。 */
-:root{ --pp-bg:#FFFFFF; --pp-ink:#16191D; --pp-ink2:#4A515A; --pp-ink3:#5F666F;
-       --pp-rule:#E6E6E3; --pp-link:#1F6B4A; }
-html, body{ overflow-x:clip; }
-body{ background:var(--pp-bg); color:var(--pp-ink); }
-/* ヘッダー（スクロールしても上に残る） */
-.nav-blur{ backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-           background:rgba(255,255,255,.9); }
-/* 器はトップ・お問い合わせと同じ（内容 1192px ＋ 左右 24px）。ヘッダーとフッターの
-   max-w-6xl（Tailwind の 1152px）も同じ幅に上書きして、左端を 1 本にそろえる。 */
-:root{ --pp-max:1192px; }
-.sd-wrap{ max-width:calc(var(--pp-max) + 48px); margin:0 auto; padding:0 24px; }
-header .max-w-6xl, footer .max-w-6xl{ max-width:calc(var(--pp-max) + 48px);
-                                      padding-left:24px; padding-right:24px; }
-@supports (padding: max(0px)){
-  .sd-wrap, header .max-w-6xl, footer .max-w-6xl{
-    padding-left:max(24px, env(safe-area-inset-left, 0px));
-    padding-right:max(24px, env(safe-area-inset-right, 0px)); }
+<!doctype html><html lang="ja"><head>
+<script>
+if(location.hostname.endsWith('.pages.dev')){
+  const robots=document.createElement('meta')
+  robots.name='robots'
+  robots.content='noindex, nofollow'
+  document.head.append(robots)
 }
-.sd-footer{ background:var(--pp-bg); border-color:#DED7CB; }
-/* スマホの言語切り替え（トップと同じ作り）。360px 未満は幅が足りないのでメニューの中だけ */
-.sd-lang-sm{ display:none; }
-@media (min-width:360px) and (max-width:767px){
-  .sd-lang-sm{ display:inline-flex; align-items:center; height:44px; padding:0 2px;
-               font-size:12px; font-weight:700; color:#475569; text-decoration:none;
-               white-space:nowrap; }
-  .sd-lang-sm:hover{ color:#047857; }
+if(location.hostname==='www.snapenglishapp.com'){
+  location.replace('https://snapenglishapp.com'+location.pathname+location.search+location.hash)
 }
-/* JS が動かないとき: メニューは開いた状態で出し、開閉ボタンは隠す */
-@media (max-width:767px){
-  html.no-js #mobile-menu{ display:block !important; }
-  html.no-js #mobile-menu-btn{ display:none !important; }
-}
-/* 本文（法務ページ）。読む列は 46rem でそろえる。em にすると、字の小さい
-   「最終更新日」の行だけ列が狭くなって右端がずれる（実測）。 */
-.lg{ padding-block:clamp(36px,5vw,72px) clamp(48px,7vw,96px); }
-.lg-eyebrow{ font-size:12px; font-weight:700; letter-spacing:.14em; color:var(--pp-link); }
-.lg h1{ margin-top:12px; font-size:clamp(26px,3vw,38px); line-height:1.3;
-        letter-spacing:-.02em; font-weight:700; color:var(--pp-ink); }
-.lg-lead{ margin-top:18px; max-width:46rem; font-size:15.5px; line-height:1.95; color:var(--pp-ink2); }
-.lg-body{ margin-top:clamp(28px,4vw,44px); max-width:46rem; border-top:1px solid var(--pp-rule); }
-.lg-body section{ padding-block:clamp(24px,3vw,32px); border-bottom:1px solid var(--pp-rule); }
-.lg-body h2{ display:flex; align-items:baseline; gap:10px; margin:0;
-             font-size:17px; font-weight:700; line-height:1.6; color:var(--pp-ink); }
-.lg-body h2 .lg-no{ flex:none; font-size:13px; font-weight:700; color:var(--pp-link);
-                    font-variant-numeric:tabular-nums; white-space:nowrap; }
-.lg-body p{ margin:12px 0 0; font-size:15px; line-height:1.95; color:var(--pp-ink2); }
-.lg-body p.lg-note{ font-size:13px; line-height:1.85; color:var(--pp-ink3); }
-.lg-body ul{ margin:14px 0 0; padding-left:1.2em; list-style:disc; }
-.lg-body li{ margin-top:9px; font-size:15px; line-height:1.9; color:var(--pp-ink2); }
-.lg-body li::marker{ color:var(--pp-link); }
-.lg-body strong{ color:var(--pp-ink); font-weight:700; }
-.lg-body a{ color:var(--pp-link); text-decoration:underline; text-underline-offset:3px; }
-.lg-body a:hover{ color:var(--pp-ink); }
-.lg-updated{ margin-top:26px; max-width:46rem; text-align:right; font-size:13px; color:var(--pp-ink3); }
-/* 1001px 以上では、本文の始まりをトップの文字の線にそろえる（本人「インデント位置が異なるのでは？」）。
-   器の線から、トップの冒頭とカードの中の文字と同じ clamp(28px,5vw,80px) だけ内側に入れる。
-   ヘッダーとフッターは器の線のまま（トップと同じ）。1000px 以下は元から一致しているので触らない。 */
-@media (min-width:1001px){ .lg-in{ padding-inline-start:clamp(28px,5vw,80px); } }
-/* 狭い画面では、節の番号を見出しの上の行に置く（横に並べると見出しが窮屈） */
-@media (max-width:560px){
-  .lg-body h2{ display:block; }
-  .lg-body h2 .lg-no{ display:block; margin-bottom:4px; }
-  .lg-updated{ text-align:left; }
-}
-  </style>
-</head>
-<body class="text-slate-900 antialiased">
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>プライバシーポリシー | SnapEnglish</title>
+<link rel="canonical" href="https://snapenglishapp.com/privacy">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta property="og:title" content="プライバシーポリシー | SnapEnglish">
+<meta property="og:description" content="SnapTechEdge（以下「当組織」）は、提供するアプリケーション「SnapEnglish」（以下「本アプリ」）および本ウェブサイトにおけるユーザーの個人情報の取扱いについて、個人情報の保護に関する法律その他関連法令を遵守し、適切に管理・保護することに努めます。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SnapEnglish">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://snapenglishapp.com/privacy">
+<meta property="og:image" content="https://snapenglishapp.com/og-image.png?v=20261223">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SnapEnglishのAI英会話とカフェでの注文デモ">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="プライバシーポリシー | SnapEnglish">
+<meta name="twitter:description" content="SnapTechEdge（以下「当組織」）は、提供するアプリケーション「SnapEnglish」（以下「本アプリ」）および本ウェブサイトにおけるユーザーの個人情報の取扱いについて、個人情報の保護に関する法律その他関連法令を遵守し、適切に管理・保護することに努めます。">
+<meta name="twitter:image" content="https://snapenglishapp.com/og-image.png?v=20261223">
 
-    <!-- ヘッダー（トップ・お問い合わせと同じもの） -->
-    <header class="nav-blur sticky top-0 z-50 border-b border-slate-200/60">
-        <div class="max-w-6xl mx-auto safe-x h-16 flex items-center justify-between">
-            <a href="/" aria-label="SnapEnglish" class="flex items-center gap-2 text-base mini:text-lg font-bold">
-                <img src="/icon-64.png" alt="" aria-hidden="true" class="w-8 h-8 rounded-lg shadow-sm">
-                <span aria-hidden="true"><span style="color: #297849">Snap</span><span class="text-slate-800">English</span></span>
-            </a>
-            <nav class="hidden md:flex items-center gap-5 lg:gap-8 text-sm text-slate-600">
-                <a href="/#features" class="py-1 hover:text-emerald-700 transition">機能</a>
-                <a href="/#pricing" class="py-1 hover:text-emerald-700 transition">料金</a>
-                <a href="/#faq" class="py-1 hover:text-emerald-700 transition">FAQ</a>
-                <a href="/contact" class="py-1 hover:text-emerald-700 transition">お問い合わせ</a>
-            </nav>
-            <div class="flex items-center gap-1.5">
-                <a href="/#cta" class="px-2.5 py-1.5 rounded-full bg-accent2 text-white text-xs font-bold hover:bg-accent3 transition whitespace-nowrap">無料で始める</a>
-                <span class="hidden md:inline-flex items-center gap-1.5 px-1 text-xs font-semibold"><a href="/privacy" hreflang="ja" class="text-slate-900 underline underline-offset-4 decoration-slate-400" aria-current="page">JP</a><span class="text-slate-300" aria-hidden="true">|</span><a href="/en/privacy" hreflang="en" lang="en" class="text-slate-600 hover:text-emerald-700 transition">EN</a></span>
-                <a class="sd-lang-sm" href="/en/privacy" hreflang="en" lang="en" aria-label="English">EN</a>
-                <button id="mobile-menu-btn" type="button"
-                    aria-label="メニューを開く"
-                    aria-expanded="false"
-                    aria-controls="mobile-menu"
-                    class="md:hidden p-1.5 rounded-full text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition">
-                    <svg data-icon="menu" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                    <svg data-icon="close" class="hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-        </div>
-        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white/95 backdrop-blur">
-            <nav class="flex flex-col safe-x py-3 text-sm text-slate-700">
-                <a href="/#features" class="py-2.5 hover:text-emerald-700 transition">機能</a>
-                <a href="/#pricing" class="py-2.5 hover:text-emerald-700 transition">料金</a>
-                <a href="/#faq" class="py-2.5 hover:text-emerald-700 transition">FAQ</a>
-                <a href="/contact" class="py-2.5 hover:text-emerald-700 transition">お問い合わせ</a>
-                <a href="/en/privacy" hreflang="en" lang="en" class="py-2.5 mt-1 border-t border-slate-200 hover:text-emerald-700 transition">English</a>
-            </nav>
-        </div>
-    </header>
-
-    <main class="lg">
-      <div class="sd-wrap"><div class="lg-in">
-        <p class="lg-eyebrow">Policy</p>
-        <h1>プライバシーポリシー</h1>
-        <p class="lg-lead">SnapTechEdge（以下「当組織」）は、提供するアプリケーション「SnapEnglish」（以下「本アプリ」）および本ウェブサイトにおけるユーザーの個人情報の取扱いについて、個人情報の保護に関する法律その他関連法令を遵守し、適切に管理・保護することに努めます。</p>
-
-        <div class="lg-body">
-        <section>
+<meta name="description" content="SnapTechEdge（以下「当組織」）は、提供するアプリケーション「SnapEnglish」（以下「本アプリ」）および本ウェブサイトにおけるユーザーの個人情報の取扱いについて、個人情報の保護に関する法律その他関連法令を遵守し、適切に管理・保護することに努めます。"><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="pages.css"><script src="pages.js" defer></script></head>
+<body id="top"><header class="wrap"><a class="logo" href="/"><img src="assets/icon.png" alt="">SnapEnglish</a><nav aria-label="メインメニュー"><a href="/about">SnapEnglishとは</a><a href="/#learn">学習モード</a><a href="/#price">料金</a><a href="/#faq">よくある質問</a><a href="/contact">お問い合わせ</a></nav><div class="flex"><a class="cta" href="/#download">無料で体験<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><button class="menu" aria-label="メニュー" aria-expanded="false">☰</button></div></header>
+<main class="wrap legal"><div class="legalHead"><div class="label">PRIVACY POLICY</div><h1>プライバシーポリシー</h1><p class="date">最終更新日　<time datetime="2026-12-23">2026年12月23日</time></p></div>
+<div class="columns"><details class="toc" open><summary>このページの目次</summary><strong>目次</strong><a href="#sec-1"><span>01</span>収集する情報</a><a href="#sec-2"><span>02</span>利用目的</a><a href="#sec-3"><span>03</span>外部サービス（処理委託先）</a><a href="#sec-4"><span>04</span>国外への移転</a><a href="#sec-5"><span>05</span>安全管理措置</a><a href="#sec-6"><span>06</span>第三者提供</a><a href="#sec-7"><span>07</span>保有期間・ユーザーの権利・アカウント削除</a><a href="#sec-8"><span>08</span>子どものプライバシー</a><a href="#sec-9"><span>09</span>プライバシーポリシーの改定</a><a href="#sec-10"><span>10</span>お問い合わせ先</a></details>
+<div class="doc"><p>SnapTechEdge（以下「当組織」）は、提供するアプリケーション「SnapEnglish」（以下「本アプリ」）および本ウェブサイトにおけるユーザーの個人情報の取扱いについて、個人情報の保護に関する法律その他関連法令を遵守し、適切に管理・保護することに努めます。</p><section id="sec-1">
           <h2><span class="lg-no">1</span>
               <span>収集する情報</span></h2>
-          <p>当組織は、本アプリの提供に必要な範囲で、以下の情報を取得します。</p>
+          <p>当組織は、本アプリおよび本ウェブサイトの提供に必要な範囲で、以下の情報を取得します。</p>
           <ul>
           <li><strong>メールアドレス</strong>：Apple ID または Google アカウントによるサインイン時に取得します。アカウント識別および本人確認に使用します。</li>
           <li><strong>ユーザー ID</strong>：認証基盤（Firebase Authentication）が発行する一意の識別子です。学習データとアカウントの紐付けに使用します。あわせて、アプリの利用状況の分析にも使用します。</li>
@@ -155,8 +51,8 @@ header .max-w-6xl, footer .max-w-6xl{ max-width:calc(var(--pp-max) + 48px);
           <p class="lg-note">
           ※ 当組織は、住所、電話番号、生年月日、IDFA 等の広告識別子を取得しません。広告を目的とした利用や、他社のアプリ・ウェブサイトを横断した追跡は行いません。
           </p>
-        </section>
-        <section>
+        <p class="webNote"><strong>ウェブサイトの学習デモについて</strong><br>会話と添削のデモには、あらかじめ用意した回答例を使用します。利用者の声を録音することはありません。音声をオンにすると、ブラウザの読み上げ機能で例文を再生します。練習問題の選択内容や学習記録のデモで付けたチェックは、このページ内でのみ使用し、アプリのアカウントには保存しません。</p></section>
+<section id="sec-2">
           <h2><span class="lg-no">2</span>
               <span>利用目的</span></h2>
           <p>取得した情報は、以下の目的の範囲でのみ利用します。</p>
@@ -181,7 +77,7 @@ header .max-w-6xl, footer .max-w-6xl{ max-width:calc(var(--pp-max) + 48px);
           </li>
           </ul>
         </section>
-        <section>
+<section id="sec-3">
           <h2><span class="lg-no">3</span>
               <span>外部サービス（処理委託先）</span></h2>
           <p>本サービスでは、機能提供のために外部サービスを利用しています。現在利用している主なサービスは以下のとおりで、機能の改善や提供環境の変更により変更される場合があります。各サービスのプライバシーポリシーもあわせてご確認ください。</p>
@@ -202,28 +98,28 @@ header .max-w-6xl, footer .max-w-6xl{ max-width:calc(var(--pp-max) + 48px);
           ※ 上記の第三者へデータを提供する場合、当組織は各社が本ポリシーと同等以上の水準でデータを保護することを、各社のプライバシーポリシー・データ処理条項により確認しています。AI サービス（Anthropic・Google・OpenAI）へ送信したデータは、各社のポリシーに従い、当該機能の提供のために処理されます。
           </p>
         </section>
-        <section>
+<section id="sec-4">
           <h2><span class="lg-no">4</span>
               <span>国外への移転</span></h2>
           <p>
           上記の外部サービスの一部は米国その他の海外のサーバー上で運用されており、ユーザー情報がそれらの国で取り扱われる場合があります。当組織は、利用を始める前に、各社のデータ処理条項により、移転先の事業者が個人情報の保護に関する法律に基づく措置に相当する措置を継続的に講じることを確保し、利用中もその実施状況を定期的に確認します。移転先の国の名称および当該措置の概要など法令に定める情報は、ご本人の求めに応じて提供します。
           </p>
         </section>
-        <section>
+<section id="sec-5">
           <h2><span class="lg-no">5</span>
               <span>安全管理措置</span></h2>
           <p>
           当組織は、個人情報の漏えい、滅失または毀損の防止のために、適切な組織的、人的、技術的施策を講じます。学習データおよびアカウント情報は暗号化された通信（HTTPS）で送受信され、クラウド上に安全に保管されます。
           </p>
         </section>
-        <section>
+<section id="sec-6">
           <h2><span class="lg-no">6</span>
               <span>第三者提供</span></h2>
           <p>
           当組織は、法令に基づき開示が認められる場合および第 3 項に記載の処理委託の場合を除き、あらかじめユーザーの同意を得ることなく個人情報を第三者に提供することはありません。当組織は、個人情報を販売することはありません。
           </p>
         </section>
-        <section>
+<section id="sec-7">
           <h2><span class="lg-no">7</span>
               <span>保有期間・ユーザーの権利・アカウント削除</span></h2>
           <p>アカウント情報および学習データは、アカウントが存続する間保持し、アカウントの削除にあわせて関連データを削除します。お問い合わせ内容は、対応および不正利用の防止に必要な期間保持します。AI 機能の提供のために送信した音声は、当組織のサーバーには保存しません。機能の提供や、ユーザーがあとから見返せるようにするために、入力・発話した内容の一部と、AI による処理結果の一部を、アカウントが存続する間保持します（「会話の履歴」「作文の添削結果」など。送信先での取扱いは各社のポリシーによります）。「会話の履歴」はアプリ内の「Library → 会話の履歴」からいつでも削除できます。無料体験の不正利用を防ぐための記録は、その目的に必要な期間、アカウント削除後も保持します。AI 機能の利用量の記録は、ユーザー ID を取り除いたうえで、費用の集計のために保持します。また、法令により保存が必要な情報は、法令の定める期間保持します。</p>
@@ -241,78 +137,26 @@ header .max-w-6xl, footer .max-w-6xl{ max-width:calc(var(--pp-max) + 48px);
           アプリ内の機能で対応できない請求については、最終項のお問い合わせ先にご連絡ください。請求にあたり、ご本人であることを確認します。
           </p>
         </section>
-        <section>
+<section id="sec-8">
           <h2><span class="lg-no">8</span>
               <span>子どものプライバシー</span></h2>
           <p>
           本アプリは 13 歳未満の児童を対象としていません。13 歳未満の方が利用される場合は、保護者の同意と監督のもとでご利用ください。13 歳未満の児童から意図せず個人情報を取得したことが判明した場合、速やかに削除します。
           </p>
         </section>
-        <section>
+<section id="sec-9">
           <h2><span class="lg-no">9</span>
               <span>プライバシーポリシーの改定</span></h2>
           <p>
           当組織は、必要に応じて本ポリシーを変更することがあります。重要な変更がある場合は、本アプリ内またはウェブサイト上での掲示によりユーザーに通知いたします。
           </p>
         </section>
-        <section>
+<section id="sec-10">
           <h2><span class="lg-no">10</span>
               <span>お問い合わせ先</span></h2>
           <p>個人情報の取扱いに関するお問い合わせ、開示等の請求、および当組織の名称・住所・代表者に関するお問い合わせは、以下までお願いいたします。</p>
           <a href="mailto:support@snapenglishapp.com">
           support@snapenglishapp.com
           </a>
-        </section>
-        </div>
-
-        <p class="lg-updated">最終更新日：2026年12月22日</p>
-      </div></div>
-    </main>
-
-    <footer class="sd-footer border-t">
-        <div class="max-w-6xl mx-auto safe-x pt-10 safe-pb-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
-            <div class="flex items-center gap-2">
-                <img src="/icon-64.png" alt="SnapEnglish" class="w-7 h-7 rounded-lg shadow-sm">
-                <span class="font-semibold"><span style="color: #297849">Snap</span><span class="text-slate-800">English</span></span>
-                <span class="text-ink2">— © <span id="year">2026</span> SnapTechEdge</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-1 justify-center">
-                <a href="/about" class="py-1 hover:text-emerald-700 transition">SnapEnglish とは</a>
-                <a href="/terms" class="py-1 hover:text-emerald-700 transition">利用規約</a>
-                <a href="/privacy" class="py-1 hover:text-emerald-700 transition">プライバシー</a>
-                <a href="/tokushoho" class="py-1 hover:text-emerald-700 transition">特商法表記</a>
-                <a href="/contact" class="py-1 hover:text-emerald-700 transition">お問い合わせ</a>
-                <a href="https://snaptechedge.com" class="py-1 hover:text-emerald-700 transition">運営: SnapTechEdge</a>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // モバイルメニュー (ハンバーガー → ドロワー)。トップ・お問い合わせと同じもの。
-        (function() {
-            const btn = document.getElementById('mobile-menu-btn');
-            const menu = document.getElementById('mobile-menu');
-            if (!btn || !menu) return;
-            const iconMenu = btn.querySelector('[data-icon="menu"]');
-            const iconClose = btn.querySelector('[data-icon="close"]');
-            function setOpen(open) {
-                menu.classList.toggle('hidden', !open);
-                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                iconMenu.classList.toggle('hidden', open);
-                iconClose.classList.toggle('hidden', !open);
-            }
-            btn.addEventListener('click', () => {
-                setOpen(menu.classList.contains('hidden'));
-            });
-            menu.querySelectorAll('a').forEach(a => {
-                a.addEventListener('click', () => setOpen(false));
-            });
-            window.matchMedia('(min-width: 768px)').addEventListener('change', e => {
-                if (e.matches) setOpen(false);
-            });
-        })();
-    </script>
-</body>
-</html>
+        </section><a class="up" href="#top">ページの先頭へ ↑</a></div></div></main>
+<footer class="wrap"><a class="logo" href="/"><img src="assets/icon.png" alt="">SnapEnglish</a><a href="/about">SnapEnglishとは</a><a href="/terms">利用規約</a><a href="/privacy" aria-current="page">プライバシー</a><a href="/tokushoho">特商法表記</a><a href="/contact">お問い合わせ</a><a href="https://snaptechedge.com">© SnapTechEdge</a></footer></body></html>

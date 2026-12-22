@@ -1,0 +1,46 @@
+.contact{display:grid;grid-template-columns:38% minmax(0,1fr);gap:36px 8%;grid-template-rows:auto 1fr;padding:54px 2% 76px;border-bottom:1px solid var(--line)}
+.intro{padding-top:15px}
+.intro h1{margin:12px 0 18px}
+.intro p{line-height:2;text-wrap:pretty}
+.panel{grid-column:2;grid-row:1/3;align-self:start;background:white;padding:clamp(25px,3vw,44px);border:1px solid var(--line);border-radius:28px;box-shadow:0 16px 46px #193e2c0a}
+.field{margin-bottom:21px}
+.field label{display:inline-flex;gap:10px;align-items:center;font-size:15px;font-weight:bold}
+.field label:after{content:"必須";font-size:11px;line-height:1.8;border-radius:5px;background:#e2f6eb;color:#006348;padding:0 6px}
+.field span{float:right;font-size:12px;color:#526b64;line-height:29px;font-variant-numeric:tabular-nums}
+.field input,textarea{display:block;width:100%;margin-top:7px;padding:12px 15px;font:inherit;font-size:16px;line-height:1.65;border:1px solid #abbfb6;border-radius:12px;color:inherit;background:#fdfefc}
+textarea{resize:vertical;min-height:135px}
+.field :focus{outline:3px solid #d3f1e3;border-color:var(--g)}
+.field [aria-invalid=true]{border-color:#bc412e}
+.field small,#status{display:block;color:#a53121;font-size:13px}
+#status:not(:empty),#widget:not(:empty){margin-top:14px}
+.hp{position:absolute;left:-9999px;width:1px}
+.note,aside p,#preview{font-size:13px}
+.contact a{color:#006a4d;font-weight:bold}
+.note a{text-decoration:underline;text-underline-offset:3px}
+#preview{padding:10px 14px;border-radius:10px;background:#fff5d4;color:#665018;margin-bottom:18px}
+.panel .cta{width:100%;margin-top:22px;font-size:16px}
+form .cta:after{content:"→";margin-left:16px}
+.panel .cta:disabled{opacity:.55;cursor:wait}
+#done{text-align:center;padding:45px 0}
+#done svg{width:78px;color:var(--g);background:#def6ea;border-radius:50%;padding:12px}
+#done h2{font-size:clamp(19px,2vw,26px)}
+aside h2{font-size:21px;display:flex;align-items:center;gap:10px;margin:0 0 15px}
+aside svg{color:var(--g);width:24px}
+aside details{border-top:1px solid var(--line);font-size:15px}
+aside details:last-of-type{border-bottom:1px solid var(--line)}
+aside summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+aside summary::-webkit-details-marker{display:none}
+aside summary:after{content:"＋";color:var(--g);font-size:19px}
+aside details[open] summary:after{content:"−"}
+aside details p{padding-bottom:16px;font-size:14px}
+aside>a{display:inline-block;margin:18px 0 30px;font-size:14px}
+aside>p a{font-size:15px}
+@media(max-width:900px){.contact{padding-inline:0;column-gap:5%}}
+@media(max-width:800px){
+.contact{display:flex;flex-direction:column;padding:28px 0 40px;gap:24px;max-width:570px}
+.intro{padding:0}.intro h1{margin:6px 0 10px;font-size:32px}.intro p{line-height:1.8}
+.panel{width:100%;padding:22px 5%;border-radius:21px}
+.field{margin-bottom:16px}.field label{font-size:14px}
+.field input,textarea{padding:10px 12px}
+aside{margin-top:10px}
+}
