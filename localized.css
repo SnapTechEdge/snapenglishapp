@@ -1,0 +1,27 @@
+:lang(ko){word-break:keep-all;overflow-wrap:anywhere;font-family:"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:lang(zh-Hant){font-family:"PingFang TC","Microsoft JhengHei",sans-serif}
+header.wrap nav{gap:clamp(14px,2vw,30px)}
+header.wrap .cta{display:inline-flex;justify-content:center;align-items:center;height:46px;gap:8px;padding:0 21px;line-height:1;white-space:nowrap}
+header.wrap .cta svg{width:16px;height:16px}
+.storeLinks{display:flex;align-items:center;gap:11px;margin:20px auto 0;justify-content:center}
+.storeLinks a,.storeLinks span{display:inline-flex;justify-content:center;align-items:center;color:white;background:#101818;padding:0 19px;gap:7px;border-radius:9px;font:bold 17px Arial;height:47px;white-space:nowrap}
+.storeLinks svg{height:23px;width:20px;fill:white}
+.intro .storeLinks,.priceAction .storeLinks{justify-content:flex-start}
+.end .terms{display:inline-block;margin:8px auto 0}
+#price .plans{margin-top:30px}.shopSheet .storeLinks{margin:16px 0}
+.legalHead .date{margin-top:12px}.doc h2 span:last-child{min-width:0}
+#supportForm label:after{content:attr(data-required)}
+#supportForm small{line-height:1.5}
+#supportForm input,#supportForm textarea{font-family:inherit}
+:lang(ko) .welcome h1{font-size:clamp(28px,3.3vw,48px)}
+:lang(zh-Hant) .welcome h1{font-size:clamp(27px,3.5vw,50px)}
+@media(min-width:801px) and (max-width:1050px){header.wrap nav{gap:11px;font-size:12px}header.wrap .logo{font-size:20px}header.wrap .cta{font-size:13px;padding:0 14px;height:42px}}
+@media(max-width:800px){header.wrap .cta{height:36px;font-size:12px;padding:0 13px}header.wrap .cta svg{display:none}header.wrap nav.open{gap:0}.intro .storeLinks,.priceAction .storeLinks{justify-content:center}.storeLinks{margin-top:12px;gap:8px}.storeLinks a,.storeLinks span{font-size:14px;height:39px;padding:0 12px}.storeLinks svg{height:19px;width:16px}.legalHead h1{font-size:clamp(22px,6.2vw,34px)}.welcome h1{line-height:1.55}.footer{gap:14px}#price .plan{min-width:0}#price .plan b{font-size:clamp(22px,6vw,32px)}.end h2{white-space:normal}}
+@media(max-width:370px){header.wrap .cta{padding:0 9px}.storeLinks a,.storeLinks span{font-size:13px;padding:0 9px}.storeLinks{gap:5px}}
+
+.legalHead h1,.intro h1,.copy h3,.welcome h1,.end h2{text-wrap:balance}
+.welcome figure img{aspect-ratio:7/4}
+.intro .availability{font-size:13px;line-height:1.55;font-weight:600;color:#00664f;margin:10px 0 0}
+header.wrap nav.open{gap:10px}
+.intro .availability{text-wrap:balance}
+@media(max-width:530px){html:lang(ko) .availability wbr{display:block}}

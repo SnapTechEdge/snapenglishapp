@@ -1,0 +1,22 @@
+.welcome figure img{aspect-ratio:7/4}
+.langMenu,.langLinks{display:inline-flex;align-items:center;gap:8px;color:#00684d}
+.langMenu svg{width:18px;height:18px;flex:none}
+.langMenu select{font:inherit;border:0;background:transparent;color:inherit;cursor:pointer;min-height:36px;padding:0}
+.langLinks{gap:14px;white-space:nowrap}
+footer.wrap{flex-wrap:wrap}
+@media(min-width:801px) and (max-width:1170px){
+ header.wrap nav{font-size:12px;gap:10px}
+ header.wrap .logo{font-size:19px;gap:6px}
+ header.wrap .logo img{width:30px}
+ header.wrap .cta{font-size:12px;padding:0 12px;height:40px}
+ .langMenu{gap:3px}
+}
+@media(min-width:801px) and (max-width:960px){
+ .langMenu{position:relative;width:32px;justify-content:center}
+ .langMenu select{position:absolute;inset:0;opacity:0;width:100%}
+ .langMenu:focus-within{outline:2px solid currentColor}
+}
+@media(max-width:800px){
+ header.wrap nav.open{max-height:calc(100dvh - 86px);overflow-y:auto;gap:12px}
+ .langMenu{border-top:1px solid #dce5df;padding-top:8px}
+}
