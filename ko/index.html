@@ -329,7 +329,7 @@ html{scroll-padding-bottom:80px}.report{padding:14px}.replayBar{padding:8px 12px
 <div class="choices" aria-label="회화 방식"><button aria-pressed="true">대본 회화</button><button>즉흥 회화</button><button>자유 대화</button><button>사진 묘사</button></div>
 <div id="talkText" aria-live="polite"></div>
 <button class="openNote" aria-haspopup="dialog" id="feedback">대화 돌아보기<span>피드백 예시</span></button><div class="noteBody" hidden><div id="reviewCase"></div></div></div>
-<div class="showcase talkShow"><img loading="lazy" decoding="async" class="cast" src="/assets/people.webp?v=ca828d8e3cfc" alt="자유 대화 상대"><button title="일본어판 화면" id="device" data-img="ios_script" aria-label="일본어판 화면 확대"><img loading="lazy" decoding="async" src="/assets/ios_script.webp?v=ec8a830dd6d0" alt="대본 회화"></button><small class="ref">일본어 버전 화면</small></div></article>
+<div class="showcase talkShow"><img loading="lazy" decoding="async" class="cast" src="/assets/people.webp?v=ca828d8e3cfc" alt="자유 대화 상대"><button title="일본어판 화면" id="device" data-img="/assets/ios_script.webp?v=ec8a830dd6d0" aria-label="일본어판 화면 확대"><img loading="lazy" decoding="async" src="/assets/ios_script.webp?v=ec8a830dd6d0" alt="대본 회화"></button><small class="ref">일본어 버전 화면</small></div></article>
 <article class="lesson" id="write">
 <div class="copy"><div class="tag">02　순간 영작</div><h3>어디를 왜 고쳐야 할지<br>AI에게 물어보세요</h3><p>문제를 보고 영어로 말하거나 직접 입력해 보세요. 주어진 단어를 배열해도 돼요. 예시 답안과 표현이 달라도 AI가 의미와 문법을 확인해 줘요.</p><p>첨삭을 읽고 궁금한 점이 생기면 AI 코치에게 바로 물어보세요.</p><button class="openNote" aria-haspopup="dialog">AI 코치와의 대화<span>질문 예시</span></button><div class="noteBody" hidden><div><b>‘야근을 자주 해요’는 영어로 어떻게 말하나요?</b><p lang="en">I often work overtime.</p>‘자주’라는 뜻의 often을 work 앞에 넣어요. 요즘 들어 야근이 잦아졌다면 이렇게 말해도 좋아요.<p lang="en">I’ve been working a lot of overtime lately.</p></div></div></div>
 <div class="showcase"><div class="paper">
@@ -484,10 +484,10 @@ const modes=[
 const ids=['talk','write','grammar','word']
 modes.forEach(([name,count,bg,color,path],i)=>{let a=document.createElement('a');a.href='#'+ids[i];a.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" style="background:'+bg+';color:'+color+'"><path d="'+path+'"/></svg><div>'+name+'<small>'+count+'</small></div>';$('.modes').append(a)})
 const scenes=[
-['ios_script','‘호텔에 지갑을 두고 왔어요’를 영어로 말해 보세요.','안내에 따라 영어로 답하면 AI가 매번 피드백을 줘요.'],
-['ios_adlib_v2','지갑이 없어요. 어떻게 할까요?','이번에는 식당 직원에게 다른 방법으로 결제할 수 있는지 직접 물어보세요. 막히면 힌트를 볼 수 있어요.'],
-['ios_after','오늘 있었던 일을 이야기해 보세요.','목소리와 성격이 다른 상대 중 한 명을 골라 원하는 주제로 최대 5분 동안 대화해 보세요.'],
-['pt_beginner','이 사진을 영어로 설명한다면?','사진을 보며 AI 선생님의 질문에 바로 답해 보세요.']]
+['/assets/ios_script.webp?v=ec8a830dd6d0','‘호텔에 지갑을 두고 왔어요’를 영어로 말해 보세요.','안내에 따라 영어로 답하면 AI가 매번 피드백을 줘요.'],
+['/assets/ios_adlib_v2.webp?v=8630b7a71014','지갑이 없어요. 어떻게 할까요?','이번에는 식당 직원에게 다른 방법으로 결제할 수 있는지 직접 물어보세요. 막히면 힌트를 볼 수 있어요.'],
+['/assets/ios_after.webp?v=c595e07412f3','오늘 있었던 일을 이야기해 보세요.','목소리와 성격이 다른 상대 중 한 명을 골라 원하는 주제로 최대 5분 동안 대화해 보세요.'],
+['/assets/pt_beginner.webp?v=211a8b5072ac','이 사진을 영어로 설명한다면?','사진을 보며 AI 선생님의 질문에 바로 답해 보세요.']]
 const choices=[...document.querySelectorAll('.choices button')]
 const reviews=[
 ['계산할 때 상황 설명하기','I forgot my wallet at the hotel.','I left my wallet at the hotel.','물건을 두고 온 곳을 말할 때는 leave + 물건 + 장소 순서로 말해요.','호텔에 지갑을 가지러 가도 되는지 물어보세요.'],
@@ -496,11 +496,11 @@ const reviews=[
 ['사진 묘사하기','Two people are watching balloon.','Two people are watching a hot-air balloon.','열기구는 영어로 hot-air balloon이에요. 여기서는 열기구 하나를 가리키니까 앞에 a를 붙여요.','하늘색을 보고 시간대를 짐작해 보세요.']]
 function showReview(i){const [title,a,b,n,t]=reviews[i];$('#reviewCase').innerHTML='<b>'+title+'</b><small>내 답변</small><p lang="en">'+a+'</p><small>추천 표현</small><p lang="en">'+b+'</p>'+n+'<small>다음 연습</small>'+t}
 
-function scene(i){showReview(i);choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [file,title,desc]=scenes[i];$('#talkText').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';$('#device').dataset.img=file;$('#device img').src='/assets/'+file+'.webp';$('#device img').alt=choices[i].textContent+' 화면 (일본어판)'}
+function scene(i){showReview(i);choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [file,title,desc]=scenes[i];$('#talkText').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';$('#device').dataset.img=file;$('#device img').src=file;$('#device img').alt=choices[i].textContent+' 화면 (일본어판)'}
 choices.forEach((b,i)=>b.onclick=()=>scene(i));scene(0)
 const light=$('#light'),viewer=$('#light div')
-document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{let img=new Image();img.src='/assets/'+b.dataset.img+'.webp';img.alt=b.textContent||$('#device img').alt;light.setAttribute('aria-label',img.alt);viewer.replaceChildren(img);light.showModal()})
-function movie(start){light.setAttribute('aria-label','2형식 강의 (일본어)');viewer.innerHTML='<video controls playsinline src="/assets/'+(start?'lesson-compare':'lesson')+'.mp4" ></video>';light.showModal();const v=$('video');v.play().catch(()=>{})}
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{let img=new Image();img.src=b.dataset.img;img.alt=b.textContent||$('#device img').alt;light.setAttribute('aria-label',img.alt);viewer.replaceChildren(img);light.showModal()})
+function movie(start){light.setAttribute('aria-label','2형식 강의 (일본어)');viewer.innerHTML='<video controls playsinline src="'+(start?'/assets/lesson-compare.mp4?v=cc12fbb63875':'/assets/lesson.mp4?v=954cc5eb80e4')+'" ></video>';light.showModal();const v=$('video');v.play().catch(()=>{})}
 $('#movie').onclick=()=>movie(0);$('#compare').onclick=()=>movie(66)
 light.onclick=e=>{if(e.target===light||e.target.id==='closeLight')light.close()}
 light.onclose=()=>viewer.replaceChildren()

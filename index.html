@@ -456,7 +456,7 @@ header.wrap .cta svg{width:16px;height:16px;flex:none}
 <div class="choices" aria-label="英会話の練習方法"><button aria-pressed="true">台本</button><button>アドリブ</button><button>フリートーク</button><button>ピクチャートーク</button></div>
 <div id="talkText" aria-live="polite"></div>
 <button class="openNote" aria-haspopup="dialog" id="feedback">会話を振り返る<span>添削例</span></button><div class="noteBody" hidden><div id="reviewCase"></div></div></div>
-<div class="showcase talkShow"><img loading="lazy" decoding="async" class="cast" src="assets/people.webp?v=ca828d8e3cfc" alt="フリートークで選べる話し相手"><button id="device" data-img="ios_script" aria-label="英会話画面を拡大"><img loading="lazy" decoding="async" src="assets/ios_script.webp?v=ec8a830dd6d0" alt="台本モード"></button></div></article>
+<div class="showcase talkShow"><img loading="lazy" decoding="async" class="cast" src="assets/people.webp?v=ca828d8e3cfc" alt="フリートークで選べる話し相手"><button id="device" data-img="assets/ios_script.webp?v=ec8a830dd6d0" aria-label="英会話画面を拡大"><img loading="lazy" decoding="async" src="assets/ios_script.webp?v=ec8a830dd6d0" alt="台本モード"></button></div></article>
 <span class="legacy" aria-hidden="true" id="composition"></span><article class="lesson" id="write">
 <div class="copy"><div class="tag">02　瞬間英作文</div><h3>「どこが違う？」から<br>「なぜ？」まで聞ける。</h3><p>日本語のお題を、声・キーボード・単語の並べ替えで英語に。回答例と違う言い方でも、AIが意味と文法を見て添削します。</p><p>直す理由を読んでも疑問が残ったら、その場でAIコーチに質問できます。</p><button class="openNote" aria-haspopup="dialog">AIコーチとのやりとり<span>質問例</span></button><div class="noteBody" hidden><div><b>「残業が多い」はどう言う？</b><p lang="en">I often work overtime.</p>頻度を伝えるなら often を動詞の前に置きます。最近の忙しさを伝えたいときは、こんな言い方もできます。<p lang="en">I’ve been working a lot of overtime lately.</p></div></div></div>
 <div class="showcase"><div class="paper">
@@ -614,10 +614,10 @@ const modes=[
 const ids=['talk','write','grammar','word']
 modes.forEach(([name,count,bg,color,path],i)=>{let a=document.createElement('a');a.href='#'+ids[i];a.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" style="background:'+bg+';color:'+color+'"><path d="'+path+'"/></svg><div>'+name+'<small>'+count+'</small></div>';$('.modes').append(a)})
 const scenes=[
-['ios_script','「財布をホテルに忘れました」を英語で。','日本語のお題に沿って英語で会話を続けます。相手に伝わったか、AIがその都度フィードバックします。'],
-['ios_adlib_v2','財布がない。どうやって切り抜ける？','同じレストランでも、今度は自分の言葉で交渉します。言葉に詰まったら、ヒントを参考にできます。'],
-['ios_after','今日の出来事を、好きな相手に。','声や性格の違う話し相手を選び、好きな話題で最長5分間。会話の流れに合わせて話を広げます。'],
-['pt_beginner','この写真、英語でどう説明する？','写真を見ながら、AIの先生の質問にその場で答えます。見えているものをすぐ英語にする練習です。']]
+['assets/ios_script.webp?v=ec8a830dd6d0','「財布をホテルに忘れました」を英語で。','日本語のお題に沿って英語で会話を続けます。相手に伝わったか、AIがその都度フィードバックします。'],
+['assets/ios_adlib_v2.webp?v=8630b7a71014','財布がない。どうやって切り抜ける？','同じレストランでも、今度は自分の言葉で交渉します。言葉に詰まったら、ヒントを参考にできます。'],
+['assets/ios_after.webp?v=c595e07412f3','今日の出来事を、好きな相手に。','声や性格の違う話し相手を選び、好きな話題で最長5分間。会話の流れに合わせて話を広げます。'],
+['assets/pt_beginner.webp?v=211a8b5072ac','この写真、英語でどう説明する？','写真を見ながら、AIの先生の質問にその場で答えます。見えているものをすぐ英語にする練習です。']]
 const choices=[...document.querySelectorAll('.choices button')]
 const reviews=[
 ['会計で事情を伝える','I forgot my wallet at the hotel.','I left my wallet at the hotel.','置き忘れた場所まで言うなら、leave ＋ 物 ＋ 場所 が自然です。','ホテルに取りに戻ってもいいか尋ねてみましょう。'],
@@ -626,10 +626,10 @@ const reviews=[
 ['写真の様子を説明する','Two people are watching balloon.','Two people are watching a hot-air balloon.','気球は hot-air balloon。写真には一つ写っているので a を付けます。','空の色を手がかりに、何時ごろか想像してみましょう。']]
 function showReview(i){const [title,a,b,n,t]=reviews[i];$('#reviewCase').innerHTML='<b>'+title+'</b><small>あなたの回答</small><p lang="en">'+a+'</p><small>おすすめの表現</small><p lang="en">'+b+'</p>'+n+'<small>次の練習</small>'+t}
 
-function scene(i){showReview(i);choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [file,title,desc]=scenes[i];$('#talkText').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';$('#device').dataset.img=file;$('#device img').src='assets/'+file+'.webp';$('#device img').alt=choices[i].textContent+'の画面'}
+function scene(i){showReview(i);choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [file,title,desc]=scenes[i];$('#talkText').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';$('#device').dataset.img=file;$('#device img').src=file;$('#device img').alt=choices[i].textContent+'の画面'}
 choices.forEach((b,i)=>b.onclick=()=>scene(i));scene(0)
 const light=$('#light'),viewer=$('#light div')
-document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{let img=new Image();img.src='assets/'+b.dataset.img+'.webp';img.alt=b.textContent||$('#device img').alt;light.setAttribute('aria-label',img.alt);viewer.replaceChildren(img);light.showModal()})
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{let img=new Image();img.src=b.dataset.img;img.alt=b.textContent||$('#device img').alt;light.setAttribute('aria-label',img.alt);viewer.replaceChildren(img);light.showModal()})
 function movie(clip=false){
  light.setAttribute('aria-label',clip?'第2文型の解説動画　補語と目的語の違い':'第2文型の解説動画')
  const video=document.createElement('video')

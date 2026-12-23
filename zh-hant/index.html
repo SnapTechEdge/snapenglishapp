@@ -329,7 +329,7 @@ html{scroll-padding-bottom:80px}.report{padding:14px}.replayBar{padding:8px 12px
 <div class="choices" aria-label="會話模式"><button aria-pressed="true">情境對話</button><button>即興對話</button><button>自由對話</button><button>看圖說英文</button></div>
 <div id="talkText" aria-live="polite"></div>
 <button class="openNote" aria-haspopup="dialog" id="feedback">回顧對話<span>回饋範例</span></button><div class="noteBody" hidden><div id="reviewCase"></div></div></div>
-<div class="showcase talkShow"><img loading="lazy" decoding="async" class="cast" src="/assets/people.webp?v=ca828d8e3cfc" alt="自由對話的練習夥伴"><button title="日文版畫面" id="device" data-img="ios_script" aria-label="放大日文版畫面"><img loading="lazy" decoding="async" src="/assets/ios_script.webp?v=ec8a830dd6d0" alt="情境對話"></button><small class="ref">日文版 App 畫面</small></div></article>
+<div class="showcase talkShow"><img loading="lazy" decoding="async" class="cast" src="/assets/people.webp?v=ca828d8e3cfc" alt="自由對話的練習夥伴"><button title="日文版畫面" id="device" data-img="/assets/ios_script.webp?v=ec8a830dd6d0" aria-label="放大日文版畫面"><img loading="lazy" decoding="async" src="/assets/ios_script.webp?v=ec8a830dd6d0" alt="情境對話"></button><small class="ref">日文版 App 畫面</small></div></article>
 <article class="lesson" id="write">
 <div class="copy"><div class="tag">02　英文造句</div><h3>知道怎麼改，<br>也懂為什麼。</h3><p>看完題目，試著用英文回答。你可以開口說、打字，或把單字排成句子。即使用詞和參考答案不同，AI 也會檢查你有沒有表達出原意、文法是否正確。</p><p>不確定為什麼要這樣改？直接問 AI 教練。</p><button class="openNote" aria-haspopup="dialog">AI 教練怎麼回答？<span>提問範例</span></button><div class="noteBody" hidden><div><b>「我常常加班」用英文怎麼說？</b><p lang="en">I often work overtime.</p>把 often 放在動詞前面，表示頻率。如果想說「最近常加班」，也可以這樣說。<p lang="en">I’ve been working a lot of overtime lately.</p></div></div></div>
 <div class="showcase"><div class="paper">
@@ -484,10 +484,10 @@ const modes=[
 const ids=['talk','write','grammar','word']
 modes.forEach(([name,count,bg,color,path],i)=>{let a=document.createElement('a');a.href='#'+ids[i];a.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" style="background:'+bg+';color:'+color+'"><path d="'+path+'"/></svg><div>'+name+'<small>'+count+'</small></div>';$('.modes').append(a)})
 const scenes=[
-['ios_script','試著說「我把錢包忘在飯店了」。','依照提示，用英文接話。AI 會在每次回答後提供回饋。'],
-['ios_adlib_v2','沒帶錢包，該怎麼辦？','同樣在餐廳，這次試著自己和店員商量怎麼付款。卡住時可以參考提示。'],
-['ios_after','聊聊今天發生的事吧。','選個聲音和個性都合你意的聊天對象，挑個話題聊聊，最長可以聊 5 分鐘。'],
-['pt_beginner','你會怎麼描述這張照片？','看著照片，即時回答 AI 老師的問題，練習用英文描述眼前的畫面。']]
+['/assets/ios_script.webp?v=ec8a830dd6d0','試著說「我把錢包忘在飯店了」。','依照提示，用英文接話。AI 會在每次回答後提供回饋。'],
+['/assets/ios_adlib_v2.webp?v=8630b7a71014','沒帶錢包，該怎麼辦？','同樣在餐廳，這次試著自己和店員商量怎麼付款。卡住時可以參考提示。'],
+['/assets/ios_after.webp?v=c595e07412f3','聊聊今天發生的事吧。','選個聲音和個性都合你意的聊天對象，挑個話題聊聊，最長可以聊 5 分鐘。'],
+['/assets/pt_beginner.webp?v=211a8b5072ac','你會怎麼描述這張照片？','看著照片，即時回答 AI 老師的問題，練習用英文描述眼前的畫面。']]
 const choices=[...document.querySelectorAll('.choices button')]
 const reviews=[
 ['在結帳時說明狀況','I forgot my wallet at the hotel.','I left my wallet at the hotel.','想說「把東西忘在某個地方」，可以用「leave ＋ 物品 ＋ 地點」。','試著問能不能回飯店拿錢包。'],
@@ -496,11 +496,11 @@ const reviews=[
 ['描述照片','Two people are watching balloon.','Two people are watching a hot-air balloon.','熱氣球的英文是 hot-air balloon。這裡說的是一顆熱氣球，前面要加 a。','從天空的顏色猜猜現在是什麼時候。']]
 function showReview(i){const [title,a,b,n,t]=reviews[i];$('#reviewCase').innerHTML='<b>'+title+'</b><small>你的回答</small><p lang="en">'+a+'</p><small>建議說法</small><p lang="en">'+b+'</p>'+n+'<small>下一步</small>'+t}
 
-function scene(i){showReview(i);choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [file,title,desc]=scenes[i];$('#talkText').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';$('#device').dataset.img=file;$('#device img').src='/assets/'+file+'.webp';$('#device img').alt=choices[i].textContent+'畫面（日文版）'}
+function scene(i){showReview(i);choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));let [file,title,desc]=scenes[i];$('#talkText').innerHTML='<b>'+title+'</b><p>'+desc+'</p>';$('#device').dataset.img=file;$('#device img').src=file;$('#device img').alt=choices[i].textContent+'畫面（日文版）'}
 choices.forEach((b,i)=>b.onclick=()=>scene(i));scene(0)
 const light=$('#light'),viewer=$('#light div')
-document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{let img=new Image();img.src='/assets/'+b.dataset.img+'.webp';img.alt=b.textContent||$('#device img').alt;light.setAttribute('aria-label',img.alt);viewer.replaceChildren(img);light.showModal()})
-function movie(start){light.setAttribute('aria-label','SVC 句型講解（日語）');viewer.innerHTML='<video controls playsinline src="/assets/'+(start?'lesson-compare':'lesson')+'.mp4" ></video>';light.showModal();const v=$('video');v.play().catch(()=>{})}
+document.querySelectorAll('[data-img]').forEach(b=>b.onclick=()=>{let img=new Image();img.src=b.dataset.img;img.alt=b.textContent||$('#device img').alt;light.setAttribute('aria-label',img.alt);viewer.replaceChildren(img);light.showModal()})
+function movie(start){light.setAttribute('aria-label','SVC 句型講解（日語）');viewer.innerHTML='<video controls playsinline src="'+(start?'/assets/lesson-compare.mp4?v=cc12fbb63875':'/assets/lesson.mp4?v=954cc5eb80e4')+'" ></video>';light.showModal();const v=$('video');v.play().catch(()=>{})}
 $('#movie').onclick=()=>movie(0);$('#compare').onclick=()=>movie(66)
 light.onclick=e=>{if(e.target===light||e.target.id==='closeLight')light.close()}
 light.onclose=()=>viewer.replaceChildren()
