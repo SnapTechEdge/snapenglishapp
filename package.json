@@ -4,7 +4,9 @@
   "description": "`snapenglishapp.com` のソース。SnapEnglish アプリの公式サイト。",
   "main": "index.js",
   "scripts": {
-    "build": "tailwindcss -i ./src/input.css -o ./tailwind.css --minify",
+    "build": "tailwindcss -i ./src/input.css -o ./tailwind.css --minify && npm run assets",
+    "assets": "node src/version-assets.cjs",
+    "assets:check": "node src/version-assets.cjs --check",
     "watch": "tailwindcss -i ./src/input.css -o ./tailwind.css --watch"
   },
   "repository": {

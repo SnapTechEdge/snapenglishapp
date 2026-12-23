@@ -48,3 +48,9 @@ npm run watch
 ```
 
 ビルド結果 `tailwind.css` は git 管理対象（Cloudflare Pages にビルドステップが無いため）。
+
+### 静的ファイルの更新
+
+CSS・JavaScript・画像・動画を変更したら、`npm run assets` で全言語のHTMLにある参照先を更新し、変更したファイルと一緒にコミットする。`npm run build` でも同じ処理を実行する。公開前に `npm run assets:check` で更新漏れを確認できる。
+
+URLの `?v=` にはファイル内容のハッシュを使用する。JavaScriptで組み立てる画像URLなど、静的に置換できないものも含め、`_headers` で再利用時の再検証を指定している。
