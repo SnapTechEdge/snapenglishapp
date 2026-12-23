@@ -20,3 +20,6 @@ footer.wrap{flex-wrap:wrap}
  header.wrap nav.open{max-height:calc(100dvh - 86px);overflow-y:auto;gap:12px}
  .langMenu{border-top:1px solid #dce5df;padding-top:8px}
 }
+
+/* Keep the wordmark independent of localized body fonts. */
+.wrap .logo, #dock b{font-family:Arial,sans-serif;font-weight:700}
